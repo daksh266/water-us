@@ -1,4 +1,5 @@
 import { createPlantCard } from './plant-card.js';
+import { sortPlants } from '../rules/plant-sorting.js';
 
 /**
  * Shows one card per plant, and keeps the cards up to date as the store changes.
@@ -7,6 +8,16 @@ import { createPlantCard } from './plant-card.js';
 export function initPlantList(container, store, status) {
   const cards = new Map();
   let watering = null;
+  let order = 'original';
+
+  function reorder(plants) {
+    sortPlants(plants, order).forEach((plant, index) => {
+      const element = cards.get(plant.id).element;
+      if (container.children[index] !== element) {
+        container.insertBefore(element, container.children[index] ?? null);
+      }
+    });
+  }
 
   store.subscribe(({ plants, wateringId }) => {
     plants.forEach((plant) => {
@@ -21,6 +32,7 @@ export function initPlantList(container, store, status) {
         disabled: wateringId !== null,
       });
     });
+    reorder(plants);
 
     if (status && wateringId !== null) {
       // Cleared first, so watering the same plant again is announced again.
@@ -31,4 +43,11 @@ export function initPlantList(container, store, status) {
     }
     watering = wateringId;
   });
+
+  return {
+    sortBy(selection) {
+      order = selection;
+      reorder(store.getState().plants);
+    },
+  };
 }

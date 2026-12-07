@@ -15,6 +15,8 @@
 
 Press **Water now** and the rain falls, the plant perks up, and the day is saved in your browser. Plants get thirsty again as real days pass.
 
+On the Plants page, sort by name (A–Z or Z–A) or watering interval (shortest first). **Reset Sorting** restores the original order without changing watering progress.
+
 ## Get started
 
 1. **Fork this repository.** Untick **Copy the main branch only**, so that you get every branch.
